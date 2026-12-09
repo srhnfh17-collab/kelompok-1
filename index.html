@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Materi Lengkap Kecerdasan Buatan</title>
+<meta name="claude:search" content="Catatan kuliah lengkap dari kelompok mahasiswa PAI 1C dalam bahasa Indonesia tentang kecerdasan buatan, berisi lima materi: AI dalam pendidikan (ICAI atau Intelligent Tutoring System), speech recognition untuk disabilitas, perbandingan AI dan kecerdasan alami, privasi data dan keamanan siber, serta prompt engineering dasar. Halaman bacaan dengan menu bagian untuk ponsel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F2F5F3; --surface:#FFFFFF; --ink:#1A2A33; --muted:#52646E; --line:#D3DCD8;
+  --c1:#0F6B6E; --c2:#8A4B9B; --c3:#B4530F; --c4:#2F5FA8; --c5:#3F7A2A;
+  --t1:#E1F0EF; --t2:#F1E7F4; --t3:#FBEBDD; --t4:#E4ECF8; --t5:#E7F2E0;
+  --good:#1D6B3A; --bad:#9A3412; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181C; --surface:#18232A; --ink:#E6EEF0; --muted:#9DB0B8; --line:#2B3A42;
+    --c1:#5FC4C7; --c2:#CE9BDC; --c3:#F0A266; --c4:#8FB5EE; --c5:#9BD17F;
+    --t1:#173236; --t2:#2A2030; --t3:#352619; --t4:#1B2A42; --t5:#1E301A;
+    --good:#7BD39A; --bad:#F2A07B; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181C; --surface:#18232A; --ink:#E6EEF0; --muted:#9DB0B8; --line:#2B3A42;
+  --c1:#5FC4C7; --c2:#CE9BDC; --c3:#F0A266; --c4:#8FB5EE; --c5:#9BD17F;
+  --t1:#173236; --t2:#2A2030; --t3:#352619; --t4:#1B2A42; --t5:#1E301A;
+  --good:#7BD39A; --bad:#F2A07B; color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header.top{padding:28px 20px 12px;max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,6vw,2.6rem)}
+.sub{color:var(--muted);margin:8px 0 0}
+.team{margin-top:16px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c1);border-radius:10px}
+.team ul{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.team li{margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{list-style:none;margin:0 auto;padding:8px 20px;max-width:720px;display:flex;gap:8px;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:.92rem;font-weight:600}
+nav a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:8px 20px 56px}
+section{margin-top:40px;padding-left:18px;border-left:6px solid var(--accent)}
+section h2{font-size:clamp(1.35rem,4.5vw,1.8rem);color:var(--accent)}
+section h3{font-size:1.05rem;margin:22px 0 6px}
+ul,ol{padding-left:1.3em;margin:6px 0}
+li{margin:5px 0}
+li::marker{color:var(--accent);font-weight:600}
+p{margin:8px 0}
+#s1{--accent:var(--c1);--tint:var(--t1)} #s2{--accent:var(--c2);--tint:var(--t2)} #s3{--accent:var(--c3);--tint:var(--t3)} #s4{--accent:var(--c4);--tint:var(--t4)} #s5{--accent:var(--c5);--tint:var(--t5)}
+.def{background:var(--tint);border-radius:10px;padding:12px 14px;margin-top:14px}
+.def p:first-child{margin-top:0}.def p:last-child{margin-bottom:0}
+.who{display:grid;gap:10px;margin-top:8px}
+.who div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.who b{display:block;color:var(--accent)}
+.who ul{margin:4px 0 0}
+.scroll{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--surface)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid var(--line)}
+th{background:var(--tint);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+td ul{margin:0;padding-left:1.1em}
+.plus{color:var(--good)}.minus{color:var(--bad)}
+.cols{display:grid;gap:0 24px}
+@media(min-width:640px){.cols{grid-template-columns:1fr 1fr}}
+.ex{border-left:3px solid var(--accent);padding:6px 12px;margin:10px 0;background:var(--surface);border-radius:0 8px 8px 0}
+.end{margin-top:18px;padding:12px 14px;border:1.5px solid var(--accent);border-radius:10px}
+.end b{color:var(--accent)}
+footer{max-width:720px;margin:0 auto;padding:0 20px 32px;color:var(--muted);font-size:.9rem}
+@media print{nav{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Materi Lengkap Kecerdasan Buatan</h1>
+  <p class="sub">Lima materi: pendidikan, disabilitas, perbandingan dengan manusia, keamanan data, dan prompt.</p>
+  <div class="team">
+    <b>Anggota kelompok · Kelas PAI 1C</b>
+    <ul>
+      <li>Sri Hanifah</li>
+      <li>Nesa Salsabila</li>
+      <li>Rara Nurhasanah</li>
+      <li>Khairi Rahmatullah</li>
+      <li>Salman</li>
+    </ul>
+  </div>
+</header>
+<nav aria-label="Daftar materi">
+  <ul>
+    <li><a href="#s1">AI dalam pendidikan</a></li>
+    <li><a href="#s2">Speech recognition</a></li>
+    <li><a href="#s3">AI dan kecerdasan alami</a></li>
+    <li><a href="#s4">Privasi dan keamanan siber</a></li>
+    <li><a href="#s5">Prompt engineering</a></li>
+  </ul>
+</nav>
+<main>
+
+<section id="s1">
+  <h2>AI dalam Pendidikan: Intelligent Computer-Aided Instruction (ICAI)</h2>
+  <div class="def"><p><b>Pengertian:</b> Intelligent Computer-Aided Instruction (ICAI), atau sering disebut Intelligent Tutoring System (ITS), adalah pengembangan dari pembelajaran berbantuan komputer (CAI) yang dilengkapi kecerdasan buatan.</p>
+  <p>Bedanya dengan CAI biasa: CAI hanya menyajikan materi dan latihan dengan alur tetap, sedangkan ICAI mampu memahami kemampuan siswa, menyesuaikan materi, dan memberi umpan balik layaknya tutor pribadi.</p></div>
+  <h3>Komponen utama ICAI</h3>
+  <ol>
+    <li><b>Model Pakar/Domain (Expert Model):</b> berisi pengetahuan materi yang diajarkan, sehingga sistem bisa menyelesaikan soal dan menilai jawaban siswa.</li>
+    <li><b>Model Siswa (Student Model):</b> menyimpan data pemahaman, kesalahan, dan kemajuan belajar tiap siswa.</li>
+    <li><b>Model Pengajaran (Tutor Model):</b> menentukan strategi: kapan memberi petunjuk, materi apa berikutnya, dan tingkat kesulitan soal.</li>
+    <li><b>Antarmuka (User Interface):</b> media interaksi siswa dengan sistem, bisa berupa teks, suara, atau visual.</li>
+  </ol>
+  <h3>Cara kerja</h3>
+  <p>Siswa mengerjakan soal, sistem menganalisis jawaban, mendiagnosis letak kesalahan (misalnya salah konsep atau salah hitung), memperbarui model siswa, lalu memilih materi atau penjelasan berikutnya yang paling sesuai.</p>
+  <h3>Manfaat</h3>
+  <ul>
+    <li>Pembelajaran personal sesuai kecepatan dan gaya belajar siswa</li>
+    <li>Umpan balik instan dan konsisten</li>
+    <li>Dapat diakses kapan saja dan di mana saja</li>
+    <li>Membantu guru memantau perkembangan siswa dan mengurangi beban administratif</li>
+    <li>Meningkatkan motivasi melalui latihan adaptif dan gamifikasi</li>
+  </ul>
+  <h3>Contoh penerapan</h3>
+  <ul>
+    <li>Platform belajar adaptif seperti Duolingo (bahasa), Khan Academy, dan Ruangguru</li>
+    <li>Chatbot tutor dan asisten belajar berbasis AI</li>
+    <li>Sistem penilaian otomatis (<i>essay scoring</i>)</li>
+    <li>Sistem rekomendasi materi dan prediksi risiko putus belajar</li>
+  </ul>
+  <h3>Tantangan dan kelemahan</h3>
+  <ul>
+    <li>Biaya pengembangan dan infrastruktur yang besar</li>
+    <li>Kesenjangan akses teknologi dan internet</li>
+    <li>Risiko ketergantungan siswa pada AI dan menurunnya daya pikir kritis</li>
+    <li>Isu privasi dan keamanan data siswa</li>
+    <li>Keterbatasan dalam aspek emosional, nilai, dan pembentukan karakter yang tetap membutuhkan peran guru</li>
+  </ul>
+  <div class="end"><b>Kesimpulan:</b> ICAI menjadikan pembelajaran lebih personal, adaptif, dan efisien. Namun AI sebaiknya diposisikan sebagai pendukung, bukan pengganti guru, karena pendidikan tidak hanya soal transfer pengetahuan tetapi juga pembentukan akhlak dan karakter.</div>
+</section>
+
+<section id="s2">
+  <h2>Speech Recognition sebagai Alat Bantu Penyandang Disabilitas</h2>
+  <div class="def"><p><b>Pengertian:</b> speech recognition (pengenalan suara) adalah teknologi AI yang mengubah ucapan manusia menjadi teks atau perintah yang dapat diproses komputer. Teknologi ini sering dipasangkan dengan text-to-speech (teks menjadi suara) sehingga komunikasi bisa berjalan dua arah.</p></div>
+  <h3>Manfaat bagi tiap kelompok</h3>
+  <div class="who">
+    <div><b>1. Tunanetra</b><ul>
+      <li>Mengoperasikan ponsel dan komputer lewat perintah suara (Google Assistant, Siri, Alexa) tanpa melihat layar</li>
+      <li>Dikte untuk menulis pesan, email, dan dokumen tanpa keyboard</li>
+      <li>Dipadukan dengan screen reader (TalkBack, VoiceOver, NVDA) yang membacakan isi layar</li>
+      <li>Mengendalikan perangkat rumah pintar dan navigasi dengan suara</li></ul></div>
+    <div><b>2. Tuli (Tunarungu)</b><ul>
+      <li>Speech-to-text real-time: ucapan lawan bicara langsung tampil sebagai teks</li>
+      <li>Live Caption pada video, panggilan telepon, dan rapat online</li>
+      <li>Aplikasi transkripsi seperti Live Transcribe (Google) dan Ava</li>
+      <li>Membantu mengikuti perkuliahan, seminar, dan percakapan sehari-hari</li>
+      <li>Keterbatasan: akurasi turun saat ada kebisingan, banyak pembicara, atau aksen dan istilah khusus</li></ul></div>
+    <div><b>3. Tuna wicara</b>
+      <p>Speech recognition bukan solusi utama bagi tuna wicara, karena teknologi ini mengenali suara yang diucapkan. Perannya lebih tidak langsung:</p>
+      <ul>
+      <li>Penyandang gangguan bicara ringan (misalnya akibat stroke, cerebral palsy, atau ALS) dapat memakai model yang dilatih mengenali pola bicara tidak standar, seperti Project Euphonia dari Google</li>
+      <li>Lawan bicara yang mendengar dapat memakai speech-to-text untuk membuat balasan lebih cepat, sementara tuna wicara menjawab dengan teks</li>
+      <li>Untuk menyuarakan pesan, tuna wicara lebih bergantung pada text-to-speech dan aplikasi AAC (Augmentative and Alternative Communication)</li>
+      <li>Teknologi pengenalan bahasa isyarat (berbasis kamera) merupakan pengembangan terpisah yang masih terus diteliti</li></ul></div>
+  </div>
+  <h3>Manfaat umum</h3>
+  <ul><li>Kemandirian dalam beraktivitas dan berkomunikasi</li><li>Akses lebih luas ke pendidikan, pekerjaan, dan layanan publik</li><li>Inklusivitas karena hambatan komunikasi berkurang</li></ul>
+  <h3>Tantangan</h3>
+  <ul>
+    <li>Akurasi rendah pada bahasa daerah, dialek, dan suara atipikal</li>
+    <li>Dukungan bahasa Indonesia belum sebaik bahasa Inggris</li>
+    <li>Memerlukan koneksi internet dan perangkat yang memadai</li>
+    <li>Isu privasi karena data suara bersifat sensitif</li>
+    <li>Tidak semua penyandang disabilitas punya akses dan pelatihan menggunakannya</li>
+  </ul>
+  <div class="end"><b>Kesimpulan:</b> speech recognition membuka akses informasi dan komunikasi bagi penyandang disabilitas, terutama tunanetra dan tuli. Untuk tuna wicara, teknologi ini berfungsi sebagai pendukung bersama text-to-speech dan AAC. Agar manfaatnya merata, diperlukan pengembangan yang inklusif, termasuk data suara yang beragam dan dukungan bahasa lokal.</div>
+</section>
+
+<section id="s3">
+  <h2>Perbandingan Kecerdasan Buatan dan Kecerdasan Alami: Kelebihan dan Keterbatasannya</h2>
+  <div class="def">
+    <p><b>Kecerdasan buatan (AI)</b> adalah bagian dari ilmu komputer yang mempelajari cara membuat mesin melakukan pekerjaan seperti dan sebaik manusia, bahkan lebih baik. Menurut John McCarthy (1956), AI bertujuan memodelkan proses berpikir manusia dan mendesain mesin agar menirukan perilaku manusia.</p>
+    <p><b>Kecerdasan alami</b> adalah kecerdasan yang dimiliki manusia, yang mencakup pengetahuan, pengalaman, penalaran, dan moral yang baik.</p>
+  </div>
+  <h3 class="plus">Kelebihan kecerdasan buatan</h3>
+  <ol>
+    <li><b>Bersifat permanen:</b> tidak berubah selama sistem dan program tidak diubah, sedangkan manusia bisa lupa.</li>
+    <li><b>Mudah diduplikasi dan disebarkan:</b> pengetahuan dalam komputer dapat disalin ke komputer lain, sementara mentransfer keahlian antarmanusia butuh waktu lama dan tidak pernah lengkap.</li>
+    <li><b>Lebih murah:</b> layanan komputer lebih mudah dan murah daripada mendatangkan tenaga manusia untuk pekerjaan jangka panjang.</li>
+    <li><b>Konsisten dan teliti:</b> komputer tidak berubah-ubah seperti kondisi manusia.</li>
+    <li><b>Dapat didokumentasikan:</b> keputusan sistem bisa dilacak lewat setiap aktivitasnya.</li>
+    <li><b>Lebih cepat dan lebih baik:</b> pada tugas tertentu, misalnya Deep Blue yang mampu mengevaluasi 200 juta posisi catur per detik dan mengalahkan Garry Kasparov (1997).</li>
+  </ol>
+  <h3 class="plus">Kelebihan kecerdasan alami</h3>
+  <ol>
+    <li><b>Kreatif:</b> manusia dapat menambah pengetahuannya sendiri, sedangkan AI hanya bisa bertambah lewat sistem yang dibangun.</li>
+    <li><b>Pengalaman langsung:</b> manusia belajar langsung dari lingkungan, sedangkan AI membutuhkan input simbolik.</li>
+    <li><b>Pemikiran luas:</b> manusia dapat berpikir lintas bidang, sementara AI sangat terbatas pada bidangnya.</li>
+  </ol>
+  <h3 class="minus">Keterbatasan</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Kecerdasan buatan</th><th>Kecerdasan alami</th></tr></thead>
+    <tbody><tr>
+      <td><p>Kebalikan dari kelebihan manusia:</p><ul><li>Kurang kreatif</li><li>Bergantung pada data dan sistem yang dibuat manusia</li><li>Tidak bisa berpikir di luar cakupan programnya</li></ul></td>
+      <td><p>Kebalikan dari kelebihan AI:</p><ul><li>Mudah lupa</li><li>Tidak konsisten</li><li>Sulit diduplikasi</li><li>Mahal</li><li>Lebih lambat pada tugas yang berulang</li></ul></td>
+    </tr></tbody>
+  </table>
+  </div>
+  <div class="end"><b>Kesimpulan:</b> keduanya bersifat saling melengkapi. AI unggul dalam kecepatan, ketelitian, dan konsistensi, sedangkan manusia unggul dalam kreativitas, pengalaman langsung, dan wawasan luas. Karena itu AI sebaiknya diposisikan sebagai alat bantu manusia, bukan pengganti.</div>
+</section>
+
+<section id="s4">
+  <h2>Privasi Data dan Keamanan Siber di Era Kecerdasan Buatan</h2>
+  <h3>1. Pendahuluan</h3>
+  <div class="def">
+    <p><b>Privasi data</b> adalah hak individu untuk mengontrol bagaimana data pribadinya dikumpulkan, disimpan, dan digunakan pihak lain, termasuk dalam sistem berbasis AI. Privasi berkaitan dengan etika penggunaan data.</p>
+    <p><b>Keamanan siber</b> adalah mekanisme pertahanan yang mencegah akses tidak sah. Di era AI keduanya tidak bisa dipisahkan, karena tidak ada privasi AI tanpa keamanan AI.</p>
+    <p>AI bekerja dua arah. Teknologinya meningkatkan layanan dan pertahanan siber. Teknologi yang sama juga dipakai penyerang untuk membuat serangan lebih cepat, terarah, dan meyakinkan, mulai dari penipuan digital sampai pencurian data.</p>
+  </div>
+  <h3>2. Risiko privasi data akibat AI</h3>
+  <ul>
+    <li><b>Pengumpulan dan analisis data masif.</b> Informasi publik makin mudah dikumpulkan dan dianalisis AI, sehingga <i>oversharing</i> di media sosial berbahaya.</li>
+    <li><b>Penggunaan data tanpa persetujuan yang jelas.</b> Data pribadi sering dipakai untuk melatih AI atau personalisasi konten tanpa persetujuan yang sah dan transparan.</li>
+    <li><b>Kebocoran data sensitif.</b> Data yang dimasukkan ke layanan AI generatif bisa bocor. Kebocoran data juga termasuk risiko utama AI generatif di perusahaan.</li>
+    <li><b>Penipuan dan layanan tidak transparan.</b> BPKN menilai kondisi ini meningkatkan risiko penipuan digital dan penyalahgunaan data pribadi.</li>
+  </ul>
+  <h3>3. Ancaman keamanan siber di era AI</h3>
+  <div class="cols">
+    <div><b>Serangan yang memanfaatkan AI</b><ul>
+      <li>Phishing yang lebih personal (<i>spear-phishing</i>), <i>deepfake</i> untuk rekayasa sosial, dan pengintaian otomatis, yang dulu butuh banyak kerja manual.</li>
+      <li>Malware dan ransomware yang didukung AI.</li></ul></div>
+    <div><b>Serangan terhadap sistem AI</b><ul>
+      <li><i>Data poisoning</i>: penyerang menyisipkan data palsu atau berbahaya ke dataset pelatihan, sehingga muncul “pintu belakang” (<i>backdoor</i>) dalam model.</li>
+      <li><i>Prompt injection</i>: perintah berbahaya dibuat untuk menembus kontrol akses atau membocorkan informasi sensitif. Bisa langsung lewat prompt, atau tidak langsung lewat dokumen yang diproses model.</li>
+      <li><i>Excessive agency</i>: agen AI diberi hak akses terlalu luas.</li>
+      <li><i>Shadow AI</i>: karyawan memakai alat AI yang tidak disetujui organisasi.</li></ul></div>
+  </div>
+  <h3>4. Kerangka hukum di Indonesia</h3>
+  <p>UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP) menjadi acuan dalam pengembangan dan penggunaan AI, dari sisi kepatuhan hukum maupun etika. Namun ada celah:</p>
+  <ul>
+    <li>Kajian akademik menilai UU PDP belum secara eksplisit mengatur penggunaan data pribadi untuk melatih AI dan transfer data lintas batas. Praktik <i>scraping</i> data untuk melatih AI generatif juga belum tegas masuk definisi pengolahan data yang wajib persetujuan.</li>
+    <li>Implementasi UU PDP masih memerlukan pengawasan efektif, panduan teknis yang jelas, dan mekanisme pemulihan bagi korban.</li>
+    <li>Konteks nasional: pembahasan pada Desember 2026 menyebut 3,46 miliar anomali siber di Indonesia.</li>
+  </ul>
+  <h3>5. Langkah perlindungan</h3>
+  <div class="who">
+    <div><b>Individu</b><ul>
+      <li>Batasi unggahan informasi pribadi dan atur privasi akun media sosial agar hanya terlihat oleh orang yang dipercaya.</li>
+      <li>Jangan memasukkan data sensitif (KTP, data keuangan, rahasia kantor) ke chatbot AI.</li>
+      <li>Waspadai suara, video, atau pesan yang tampak meyakinkan, karena bisa <i>deepfake</i>.</li></ul></div>
+    <div><b>Organisasi</b><ul>
+      <li>Cadangkan data secara berkala dan uji pemulihannya.</li>
+      <li>Tetapkan kebijakan penggunaan AI untuk mencegah <i>shadow AI</i>, dan batasi hak akses agen AI.</li>
+      <li>Validasi data pelatihan dan lindungi model dari <i>poisoning</i> serta <i>prompt injection</i>.</li>
+      <li>Patuhi UU PDP: dapatkan persetujuan yang sah, bersikap transparan, dan lakukan penilaian risiko.</li></ul></div>
+    <div><b>Pemerintah dan masyarakat</b><ul>
+      <li>Pendekatan seimbang: regulasi, edukasi, infrastruktur, penegakan hukum, dan pemulihan korban.</li></ul></div>
+  </div>
+  <div class="end"><b>6. Kesimpulan:</b> AI membawa manfaat besar, tetapi memperluas risiko kebocoran data, penipuan, dan serangan terhadap sistem AI itu sendiri. Perlindungan yang efektif menggabungkan teknologi keamanan, kepatuhan hukum, etika, dan literasi digital pengguna.</div>
+</section>
+
+<section id="s5">
+  <h2>Prompt Engineering Dasar</h2>
+  <div class="def"><p>Prompt engineering adalah cara menyusun instruksi agar model AI memahami maksud Anda dan menghasilkan output yang diinginkan. Intinya: prompt yang jelas, ringkas, dan kaya konteks, lalu disempurnakan berulang berdasarkan respons model.</p></div>
+  <h3>Komponen prompt yang baik</h3>
+  <p>Prompt yang baik menyebutkan tugas, memberi konteks dan data yang diperlukan, menyatakan untuk siapa output dibuat, menunjukkan format, dan menetapkan batasan. Ringkasnya ada tiga komponen utama:</p>
+  <ul>
+    <li><b>Role:</b> siapa peran AI dalam konteks ini.</li>
